@@ -1,0 +1,474 @@
+{
+  "customers": {
+    "CUST-1001": {
+      "customer_id": "CUST-1001",
+      "name": "Aarav Sharma",
+      "email": "aarav.sharma@example.in",
+      "city": "Bengaluru, Karnataka",
+      "daily_card_limit": 50000.00,
+      "accounts": [
+        {
+          "account_id": "ACC-SAL-4821",
+          "account_type": "Salary Account",
+          "masked_number": "****4821",
+          "balance": 184520.50,
+          "currency": "INR",
+          "status": "Active"
+        },
+        {
+          "account_id": "ACC-SAV-9034",
+          "account_type": "Savings Account",
+          "masked_number": "****9034",
+          "balance": 465000.00,
+          "currency": "INR",
+          "status": "Active"
+        }
+      ],
+      "credit_profile": {
+        "credit_score": 778,
+        "annual_income": 1800000.00,
+        "monthly_income": 150000.00,
+        "monthly_debt_obligations": 22000.00,
+        "employment_status": "Full-Time (4 years)",
+        "existing_loans": [
+          {
+            "loan_type": "Auto Loan",
+            "remaining_balance": 240000.00,
+            "monthly_payment": 14500.00
+          }
+        ]
+      },
+      "transactions": [
+        {
+          "transaction_id": "TXN-9001",
+          "date": "16-12-2026 09:15",
+          "merchant": "FreshBasket Supermarket",
+          "category": "Groceries",
+          "amount": 2450.00,
+          "type": "debit",
+          "account_id": "ACC-SAL-4821",
+          "location": "Bengaluru, Karnataka",
+          "channel": "UPI / RuPay POS",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-9002",
+          "date": "15-12-2026 18:42",
+          "merchant": "Third Wave Coffee",
+          "category": "Dining",
+          "amount": 480.00,
+          "type": "debit",
+          "account_id": "ACC-SAL-4821",
+          "location": "Bengaluru, Karnataka",
+          "channel": "UPI Scan & Pay",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-9003",
+          "date": "15-12-2026 03:18",
+          "merchant": "Zurich Luxury Timepieces",
+          "category": "High-Value Retail",
+          "amount": 185000.00,
+          "type": "debit",
+          "account_id": "ACC-SAL-4821",
+          "location": "Zurich, Switzerland",
+          "channel": "Online Card-Not-Present",
+          "status": "declined",
+          "decline_reason_code": "FRAUD_SHIELD_GEO_ANOMALY",
+          "decline_reason": "Blocked by automated fraud protection: unusual late-night international card-not-present purchase (₹1,85,000.00) from Zurich, Switzerland while cardholder's home location is Bengaluru, Karnataka."
+        },
+        {
+          "transaction_id": "TXN-9004",
+          "date": "14-12-2026 14:10",
+          "merchant": "Croma Electronics Online",
+          "category": "Electronics",
+          "amount": 64990.00,
+          "type": "debit",
+          "account_id": "ACC-SAL-4821",
+          "location": "Online / Unknown VPN",
+          "channel": "Online Card-Not-Present",
+          "status": "declined",
+          "decline_reason_code": "DAILY_LIMIT_EXCEEDED",
+          "decline_reason": "Transaction amount (₹64,990.00) exceeds your daily debit card spending limit of ₹50,000.00."
+        },
+        {
+          "transaction_id": "TXN-9005",
+          "date": "14-12-2026 02:47",
+          "merchant": "CryptoFast Exchange",
+          "category": "Digital Currency",
+          "amount": 48500.00,
+          "type": "debit",
+          "account_id": "ACC-SAL-4821",
+          "location": "Lagos, Nigeria",
+          "channel": "Online Transfer",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-9006",
+          "date": "14-12-2026 02:51",
+          "merchant": "CryptoFast Exchange",
+          "category": "Digital Currency",
+          "amount": 48500.00,
+          "type": "debit",
+          "account_id": "ACC-SAL-4821",
+          "location": "Lagos, Nigeria",
+          "channel": "Online Transfer",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-9007",
+          "date": "13-12-2026 08:00",
+          "merchant": "TechNova India Payroll",
+          "category": "Income",
+          "amount": 150000.00,
+          "type": "credit",
+          "account_id": "ACC-SAL-4821",
+          "location": "Bengaluru, Karnataka",
+          "channel": "NEFT Salary Credit",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-9008",
+          "date": "12-12-2026 16:30",
+          "merchant": "BESCOM Electricity Bill",
+          "category": "Utilities",
+          "amount": 3240.00,
+          "type": "debit",
+          "account_id": "ACC-SAL-4821",
+          "location": "Bengaluru, Karnataka",
+          "channel": "UPI AutoPay",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        }
+      ]
+    },
+    "CUST-1002": {
+      "customer_id": "CUST-1002",
+      "name": "Priya Nair",
+      "email": "priya.nair@example.in",
+      "city": "Chennai, Tamil Nadu",
+      "daily_card_limit": 25000.00,
+      "accounts": [
+        {
+          "account_id": "ACC-SAV-7712",
+          "account_type": "Savings Account",
+          "masked_number": "****7712",
+          "balance": 12450.50,
+          "currency": "INR",
+          "status": "Active"
+        },
+        {
+          "account_id": "ACC-SAV-3109",
+          "account_type": "Recurring Deposit",
+          "masked_number": "****3109",
+          "balance": 35000.00,
+          "currency": "INR",
+          "status": "Active"
+        }
+      ],
+      "credit_profile": {
+        "credit_score": 615,
+        "annual_income": 420000.00,
+        "monthly_income": 35000.00,
+        "monthly_debt_obligations": 16500.00,
+        "employment_status": "Part-Time / Contract (1 year)",
+        "existing_loans": [
+          {
+            "loan_type": "Personal Loan",
+            "remaining_balance": 145000.00,
+            "monthly_payment": 9500.00
+          }
+        ]
+      },
+      "transactions": [
+        {
+          "transaction_id": "TXN-8001",
+          "date": "16-12-2026 11:20",
+          "merchant": "Adyar Housing Rentals",
+          "category": "Housing",
+          "amount": 18500.00,
+          "type": "debit",
+          "account_id": "ACC-SAV-7712",
+          "location": "Chennai, Tamil Nadu",
+          "channel": "NACH Auto-Debit",
+          "status": "declined",
+          "decline_reason_code": "INSUFFICIENT_FUNDS",
+          "decline_reason": "Available savings balance (₹12,450.50) is below the requested payment amount (₹18,500.00)."
+        },
+        {
+          "transaction_id": "TXN-8002",
+          "date": "15-12-2026 13:05",
+          "merchant": "Nilgiris Supermarket",
+          "category": "Groceries",
+          "amount": 1280.00,
+          "type": "debit",
+          "account_id": "ACC-SAV-7712",
+          "location": "Chennai, Tamil Nadu",
+          "channel": "UPI Scan & Pay",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-8003",
+          "date": "14-12-2026 21:15",
+          "merchant": "Unknown Gaming Store",
+          "category": "Digital Goods",
+          "amount": 24000.00,
+          "type": "debit",
+          "account_id": "ACC-SAV-7712",
+          "location": "Bucharest, Romania",
+          "channel": "Online Card-Not-Present",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-8004",
+          "date": "13-12-2026 10:30",
+          "merchant": "TANGEDCO Electricity Bill",
+          "category": "Utilities",
+          "amount": 1650.00,
+          "type": "debit",
+          "account_id": "ACC-SAV-7712",
+          "location": "Chennai, Tamil Nadu",
+          "channel": "UPI AutoPay",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        }
+      ]
+    },
+    "CUST-1003": {
+      "customer_id": "CUST-1003",
+      "name": "Rohan Deshmukh",
+      "email": "rohan.deshmukh@example.in",
+      "city": "Mumbai, Maharashtra",
+      "daily_card_limit": 100000.00,
+      "accounts": [
+        {
+          "account_id": "ACC-SAV-5520",
+          "account_type": "Savings Account",
+          "masked_number": "****5520",
+          "balance": 342800.00,
+          "currency": "INR",
+          "status": "Active"
+        },
+        {
+          "account_id": "ACC-CUR-8814",
+          "account_type": "Current Account",
+          "masked_number": "****8814",
+          "balance": 890000.00,
+          "currency": "INR",
+          "status": "Active"
+        }
+      ],
+      "credit_profile": {
+        "credit_score": 735,
+        "annual_income": 2400000.00,
+        "monthly_income": 200000.00,
+        "monthly_debt_obligations": 62000.00,
+        "employment_status": "Full-Time (7 years)",
+        "existing_loans": [
+          {
+            "loan_type": "Home Loan",
+            "remaining_balance": 3250000.00,
+            "monthly_payment": 48000.00
+          }
+        ]
+      },
+      "transactions": [
+        {
+          "transaction_id": "TXN-7001",
+          "date": "16-12-2026 10:05",
+          "merchant": "Reliance Smart Bazaar",
+          "category": "Groceries",
+          "amount": 4120.00,
+          "type": "debit",
+          "account_id": "ACC-SAV-5520",
+          "location": "Mumbai, Maharashtra",
+          "channel": "UPI Scan & Pay",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-7002",
+          "date": "15-12-2026 19:30",
+          "merchant": "IndiGo Airlines",
+          "category": "Travel",
+          "amount": 8650.00,
+          "type": "debit",
+          "account_id": "ACC-SAV-5520",
+          "location": "Mumbai, Maharashtra",
+          "channel": "IMPS / NetBanking",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-7003",
+          "date": "14-12-2026 20:15",
+          "merchant": "Taj Banjara Dining",
+          "category": "Dining",
+          "amount": 5400.00,
+          "type": "debit",
+          "account_id": "ACC-SAV-5520",
+          "location": "Hyderabad, Telangana",
+          "channel": "POS Chip",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-7004",
+          "date": "13-12-2026 09:00",
+          "merchant": "Apex FinServ Advisory",
+          "category": "Income",
+          "amount": 200000.00,
+          "type": "credit",
+          "account_id": "ACC-SAV-5520",
+          "location": "Mumbai, Maharashtra",
+          "channel": "NEFT Salary Credit",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        }
+      ]
+    },
+    "CUST-1004": {
+      "customer_id": "CUST-1004",
+      "name": "Ananya Reddy",
+      "email": "ananya.reddy@example.in",
+      "city": "Hyderabad, Telangana",
+      "daily_card_limit": 40000.00,
+      "accounts": [
+        {
+          "account_id": "ACC-SAL-6201",
+          "account_type": "Salary Account",
+          "masked_number": "****6201",
+          "balance": 96400.00,
+          "currency": "INR",
+          "status": "Active"
+        },
+        {
+          "account_id": "ACC-SAV-1190",
+          "account_type": "Savings Account",
+          "masked_number": "****1190",
+          "balance": 215000.00,
+          "currency": "INR",
+          "status": "Active"
+        }
+      ],
+      "credit_profile": {
+        "credit_score": 685,
+        "annual_income": 1080000.00,
+        "monthly_income": 90000.00,
+        "monthly_debt_obligations": 24000.00,
+        "employment_status": "Full-Time (3 years)",
+        "existing_loans": [
+          {
+            "loan_type": "Two-Wheeler Loan",
+            "remaining_balance": 45000.00,
+            "monthly_payment": 4200.00
+          }
+        ]
+      },
+      "transactions": [
+        {
+          "transaction_id": "TXN-6001",
+          "date": "16-12-2026 08:45",
+          "merchant": "Hyderabad Metro Rail",
+          "category": "Transit",
+          "amount": 120.00,
+          "type": "debit",
+          "account_id": "ACC-SAL-6201",
+          "location": "Hyderabad, Telangana",
+          "channel": "UPI Transit",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-6002",
+          "date": "15-12-2026 17:20",
+          "merchant": "Ratnadeep Supermarket",
+          "category": "Groceries",
+          "amount": 3150.00,
+          "type": "debit",
+          "account_id": "ACC-SAL-6201",
+          "location": "Hyderabad, Telangana",
+          "channel": "UPI Scan & Pay",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        },
+        {
+          "transaction_id": "TXN-6003",
+          "date": "14-12-2026 13:40",
+          "merchant": "Bajaj Electronics",
+          "category": "Electronics",
+          "amount": 46500.00,
+          "type": "debit",
+          "account_id": "ACC-SAL-6201",
+          "location": "Hyderabad, Telangana",
+          "channel": "POS Chip",
+          "status": "declined",
+          "decline_reason_code": "DAILY_LIMIT_EXCEEDED",
+          "decline_reason": "Transaction amount (₹46,500.00) exceeds your daily debit card spending limit of ₹40,000.00."
+        },
+        {
+          "transaction_id": "TXN-6004",
+          "date": "12-12-2026 09:30",
+          "merchant": "Deccan Cloud Systems",
+          "category": "Income",
+          "amount": 90000.00,
+          "type": "credit",
+          "account_id": "ACC-SAL-6201",
+          "location": "Hyderabad, Telangana",
+          "channel": "NEFT Salary Credit",
+          "status": "completed",
+          "decline_reason_code": null,
+          "decline_reason": null
+        }
+      ]
+    }
+  },
+  "loan_products": {
+    "personal_loan": {
+      "name": "Personal Loan",
+      "min_credit_score": 660,
+      "max_dti_ratio": 0.40,
+      "min_annual_income": 360000.00,
+      "base_apr": 10.75,
+      "max_amount_multiplier": 0.75
+    },
+    "auto_loan": {
+      "name": "Auto Loan",
+      "min_credit_score": 650,
+      "max_dti_ratio": 0.43,
+      "min_annual_income": 300000.00,
+      "base_apr": 8.85,
+      "max_amount_multiplier": 1.00
+    },
+    "home_loan": {
+      "name": "Home Loan",
+      "min_credit_score": 700,
+      "max_dti_ratio": 0.36,
+      "min_annual_income": 600000.00,
+      "base_apr": 8.40,
+      "max_amount_multiplier": 4.50
+    }
+  }
+}
