@@ -214,6 +214,32 @@ The project emphasises modularity, separation of responsibilities and explainabi
 - **Explainability:** Execution traces expose the processing workflow.
 - **LLM Abstraction:** A modular provider interface supports Gemini and a local fallback implementation.
 
+- ## 🤖 AI and Machine Learning Concepts
+
+BankAI demonstrates the practical application of Artificial Intelligence and LLM-based multi-agent systems in a simulated banking environment.
+
+**Artificial Intelligence and LLM Integration**
+- Integrates Google's Gemini API for natural-language interaction and response generation.
+- Enables conversational interaction with banking information through user queries.
+
+**Multi-Agent AI Architecture**
+- Uses a Supervisor Agent to coordinate specialised agents.
+- Distributes banking tasks across Banking, Risk/Fraud and Credit/Loan agents.
+
+**Intent Identification and Routing**
+- Identifies banking query categories and directs requests to the appropriate specialised agent.
+- Combines deterministic routing logic with LLM capabilities.
+
+**Tool-Based AI Execution**
+- Connects agent workflows with Python-based simulated banking tools.
+- Retrieves structured customer, transaction and financial information.
+
+**Decision-Making and Risk Analysis**
+- Uses configured rules to identify potentially suspicious transactions.
+- Evaluates indicative loan eligibility using sample customer financial information.
+
+The project focuses on demonstrating LLM integration, agent orchestration, explainable workflows and rule-based banking decision logic. It does not currently train a separate machine-learning model.
+
 ## ⚠️ Limitations
 
 - Uses simulated customer profiles, accounts and transactions.
