@@ -1,84 +1,244 @@
-﻿# BankAI â€“ An Explainable Multi-Agent Banking Assistant
+# BankAI – Explainable Multi-Agent Banking Assistant
 
-BankAI is a clean, modular Python + Streamlit chatbot that demonstrates an **explainable multi-agent banking architecture**. Every user query is routed by a Supervisor Agent to a specialized banking agent, backed by simulated banking APIs and a live **Agent Execution Flow** trace.
+**An AI-powered banking assistant built using Python, Streamlit, Google Gemini and a modular multi-agent architecture.**
 
-## Architecture Overview
+BankAI demonstrates how specialised AI agents can collaborate to handle banking-related queries through a central Supervisor Agent. It combines natural-language interaction, simulated banking tools and an explainable execution pipeline to make every interaction transparent and understandable.
+
+## 🎥 Project Demo
+
+**[Watch the BankAI Demo on Loom](https://www.loom.com/share/d134606e74934c3689314146d41860d0)**
+
+## 🚀 Project Overview
+
+BankAI explores a multi-agent approach to banking assistance. Instead of handling every task within a single component, the system distributes responsibilities across specialised agents coordinated by a Supervisor Agent.
+
+**Key Highlights**
+- Supervisor-based intent identification and routing.
+- Three specialised banking agents.
+- Natural-language interaction using Google Gemini.
+- Simulated banking APIs and customer data.
+- Explainable agent execution flow.
+- Interactive Streamlit chatbot and banking dashboard.
+- Modular LLM integration with a local fallback implementation.
+
+## 🏗️ System Architecture
+
+BankAI follows a Supervisor–Specialist multi-agent architecture.
 
 ```text
-User Query (Streamlit Chat UI)
-        â”‚
-        â–¼
-Supervisor Agent (agents/supervisor_agent.py)
-  â”œâ”€ Classifies intent via modular LLM (llm/client.py)
-  â””â”€ Routes to specialized agent:
-        â”œâ”€â”€ Banking Agent (agents/banking_agent.py)
-        â”‚     â”œâ”€â”€ get_account_balance()
-        â”‚     â””â”€â”€ get_recent_transactions()
-        â”œâ”€â”€ Risk/Fraud Agent (agents/risk_agent.py)
-        â”‚     â”œâ”€â”€ detect_suspicious_transactions()
-        â”‚     â””â”€â”€ get_declined_transactions()
-        â””â”€â”€ Credit/Loan Agent (agents/credit_agent.py)
-              â””â”€â”€ check_loan_eligibility()
-        â”‚
-        â–¼
-ExecutionTrace (utils/trace.py) â”€â”€â–º "View Agent Execution Flow" Expander
+                  CUSTOMER QUERY
+                        |
+                        v
+                 STREAMLIT CHAT UI
+                        |
+                        v
+                 SUPERVISOR AGENT
+                (Intent Identification
+                     & Routing)
+                        |
+          +-------------+-------------+
+          |             |             |
+          v             v             v
+      BANKING       RISK/FRAUD    CREDIT/LOAN
+       AGENT          AGENT         AGENT
+          |             |             |
+          v             v             v
+     Banking Tools  Risk Tools   Credit Tools
+          |             |             |
+          +-------------+-------------+
+                        |
+                        v
+               SIMULATED BANK DATA
+                        |
+                        v
+                RESULT PROCESSING
+                        |
+                        v
+                 GEMINI RESPONSE
+                        |
+                        v
+                 CUSTOMER RESPONSE
+
+           EXPLAINABLE EXECUTION TRACE
 ```
 
-## Project Structure
+### Agent Responsibilities
+
+| Agent | Responsibilities |
+|---|---|
+| Supervisor Agent | Identifies customer intent and routes requests to the appropriate specialised agent. |
+| Banking Agent | Retrieves account balances and recent transaction history. |
+| Risk/Fraud Agent | Detects suspicious transactions and explains declined payments. |
+| Credit/Loan Agent | Evaluates indicative loan eligibility using sample customer financial information. |
+
+### Query Processing Workflow
+
+1. Customer submits a natural-language query.
+2. Supervisor Agent identifies the relevant intent.
+3. Query is routed to the appropriate specialised agent.
+4. Agent invokes the required simulated banking tool.
+5. Banking data is retrieved and processed.
+6. Gemini generates a natural-language response.
+7. The customer receives the result, with an execution trace available for inspection.
+
+The application combines deterministic routing and banking logic with LLM-based language capabilities.
+
+## 💡 Supported Banking Use Cases
+
+| Use Case | Description | Agent |
+|---|---|---|
+| Account Balance | Retrieves balances across customer accounts. | Banking |
+| Recent Transactions | Displays recent banking transactions. | Banking |
+| Suspicious Transaction Detection | Identifies potentially suspicious transaction activity. | Risk/Fraud |
+| Declined Payment Explanation | Explains declined transaction information and reasons. | Risk/Fraud |
+| Loan Eligibility | Evaluates indicative loan eligibility using sample financial data. | Credit/Loan |
+
+## ✨ Key Features
+
+**Multi-Agent Coordination:** Specialised agents handle different banking responsibilities under a central Supervisor Agent.
+
+**Natural-Language Interaction:** Google Gemini supports conversational response generation.
+
+**Simulated Banking Operations:** Dedicated Python tools perform banking operations using structured sample customer data.
+
+**Explainable Execution Flow:** Users can inspect intent identification, agent routing, tool execution and response processing.
+
+**Interactive Interface:** Streamlit provides a chatbot and banking dashboard.
+
+## 🛠️ Technology Stack
+
+| Category | Technology |
+|---|---|
+| Programming Language | Python |
+| Frontend | Streamlit |
+| LLM Integration | Google Gemini API |
+| Agent Architecture | Supervisor and specialised agents |
+| Banking Operations | Python-based simulated tools |
+| Data Storage | JSON |
+| Testing | Python unittest |
+| Environment Configuration | python-dotenv |
+
+## 📁 Project Structure
 
 ```text
-bankai/
-â”œâ”€â”€ app.py                      # Single Streamlit chatbot interface
-â”œâ”€â”€ requirements.txt            # Python dependencies
-â”œâ”€â”€ .env.example                # Environment variable template
-â”œâ”€â”€ data/
-â”‚   â””â”€â”€ sample_bank_data.json   # Simulated customer accounts, transactions & credit profiles
-â”œâ”€â”€ llm/
-â”‚   â””â”€â”€ client.py               # Modular LLMProvider interface (Gemini + Local fallback)
-â”œâ”€â”€ tools/
-â”‚   â””â”€â”€ banking_tools.py        # Simulated banking APIs
-â”œâ”€â”€ utils/
-â”‚   â””â”€â”€ trace.py                # Real-time backend ExecutionTrace recorder
-â”œâ”€â”€ agents/
-â”‚   â”œâ”€â”€ supervisor_agent.py     # Intent detection & routing
-â”‚   â”œâ”€â”€ banking_agent.py        # Balance & transaction history
-â”‚   â”œâ”€â”€ risk_agent.py           # Fraud detection & declined transaction explanations
-â”‚   â””â”€â”€ credit_agent.py         # Loan eligibility evaluation
-â””â”€â”€ tests/
-    â””â”€â”€ test_bankai.py          # Automated unit & workflow tests
+BankAI/
+├── agents/
+│   ├── __init__.py
+│   ├── supervisor_agent.py
+│   ├── banking_agent.py
+│   ├── risk_agent.py
+│   └── credit_agent.py
+│
+├── data/
+│   └── sample_bank_data.json
+│
+├── llm/
+│   ├── __init__.py
+│   └── client.py
+│
+├── tools/
+│   ├── __init__.py
+│   └── banking_tools.py
+│
+├── utils/
+│   ├── __init__.py
+│   └── trace.py
+│
+├── tests/
+│   ├── __init__.py
+│   └── test_bankai.py
+│
+├── app.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-## Supported Use Cases
+## ⚙️ Installation and Setup
 
-1. **Check account balance** â€” `"What is my current account balance?"`
-2. **View recent transactions** â€” `"Show my recent transactions"`
-3. **Detect suspicious transactions** â€” `"Are there any suspicious transactions?"`
-4. **Explain declined transactions** â€” `"Why was my transaction declined?"`
-5. **Check loan eligibility** â€” `"Am I eligible for a personal or home loan?"`
+### Prerequisites
+- Python 3.10 or later
+- pip package manager
+- Google Gemini API key
 
-## Local Setup & Run
+### 1. Clone the Repository
 
-1. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+git clone https://github.com/Pavi-22/BankAI-Multi-Agent-Banking-Assistant.git
 
-2. **Configure environment variables:**
-   Copy `.env.example` to `.env` and add your Gemini API key:
-   ```bash
-   GEMINI_API_KEY=your_actual_gemini_api_key
-   GEMINI_MODEL=gemini-2.5-flash
-   LLM_PROVIDER=gemini
-   ```
-   *(Optional: set `LLM_PROVIDER=local` in `.env` to test the entire multi-agent pipeline offline without an API key.)*
+cd BankAI-Multi-Agent-Banking-Assistant
+```
 
-3. **Run the Streamlit app:**
-   ```bash
-   streamlit run app.py
-   ```
+### 2. Install Dependencies
 
-4. **Run tests:**
-   ```bash
-   python -m unittest discover -s tests -v
-   ```
+```bash
+pip install -r requirements.txt
+```
 
+### 3. Configure Environment Variables
+
+Create a `.env` file in the project root using `.env.example` as a template.
+
+```env
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+Get your API key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+**Security:** Never upload your actual `.env` file or API key to GitHub.
+
+### 4. Run the Application
+
+```bash
+streamlit run app.py
+```
+
+The application will launch in your browser.
+
+### 5. Run Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## 🧠 Engineering Approach
+
+The project emphasises modularity, separation of responsibilities and explainability.
+
+- **Modular Design:** Each specialised agent has a clearly defined responsibility.
+- **Separation of Concerns:** Agent coordination, banking operations, LLM integration and execution tracing are maintained in separate modules.
+- **Tool-Based Execution:** Banking operations use dedicated Python tools instead of relying on generated text for financial data.
+- **Explainability:** Execution traces expose the processing workflow.
+- **LLM Abstraction:** A modular provider interface supports Gemini and a local fallback implementation.
+
+## ⚠️ Limitations
+
+- Uses simulated customer profiles, accounts and transactions.
+- Does not connect to real banking infrastructure or execute financial transactions.
+- Loan eligibility results are indicative and based on configured sample rules.
+- Gemini response time depends on external API availability and performance.
+
+## 🔮 Future Enhancements
+
+- Integration with secure banking APIs.
+- Machine-learning-based fraud detection.
+- Advanced credit-risk assessment.
+- Response caching and asynchronous processing.
+- Additional specialised agents and banking workflows.
+
+## 📌 Project Information
+
+| Detail | Information |
+|---|---|
+| Project | BankAI – Explainable Multi-Agent Banking Assistant |
+| Developed As | AI/ML Internship Assignment |
+| Organisation | Wrench Wise EduTech |
+| Developer | Pavithra S. |
+| Demo | [Watch on Loom](https://www.loom.com/share/d134606e74934c3689314146d41860d0) |
+
+---
+
+*Demo recording note: The demonstration was recorded within a limited time, so I may have spoken a little faster than usual. I have covered the architecture, implementation approach and key working features to the best of my ability. Thank you for your understanding.*
